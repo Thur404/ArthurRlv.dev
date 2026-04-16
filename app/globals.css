@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
 :root {
+  /* Cores para o modo claro (opcional, mas mantido) */
   --background: #ffffff;
   --foreground: #171717;
+}
+
+/* Forçamos o modo escuro como padrão para o portfólio */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #030712; /* Um azul-escuro quase preto (Gray-950) */
+    --foreground: #f3f4f6;
+  }
+}
+
+/* Se você quiser que o site seja SEMPRE escuro, independente do sistema do usuário: */
+:root {
+  --background: #030712; 
+  --foreground: #f3f4f6;
 }
 
 @theme inline {
@@ -12,15 +27,50 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden; /* Evita scrolls horizontais indesejados */
+}
+
+/* --- Animações Personalizadas --- */
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilização da barra de rolagem (Scrollbar) para combinar com o tema */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6; /* Brilha azul ao passar o mouse */
+}
+
+/* Ajuste de seleção de texto */
+::selection {
+  background-color: rgba(59, 130, 246, 0.3);
+  color: #ffffff;
 }
